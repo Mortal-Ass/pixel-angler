@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111c26">
+<title>像素渔场：鱼卡物语</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="game">
+<header class="top">
+<div class="brand"><span class="brand-icon" aria-hidden="true"><i></i></span><div><h1>像素渔场<span>：鱼卡物语</span></h1><p>PIXEL ANGLER · CARD CHRONICLES</p></div></div>
+<div class="stats" id="stats"></div>
+</header>
+<div class="weather" id="weather" aria-label="今日天气"></div>
+<section class="stage" id="stage" aria-label="钓鱼场景">
+<canvas id="lake" width="640" height="300" aria-hidden="true"></canvas>
+<button class="location" type="button" id="location-button" data-page="spots" aria-haspopup="dialog"><span class="location-mark" id="location-icon" aria-hidden="true"></span><span><small id="season-label"></small><strong id="location-name"></strong></span><span class="location-switch">切换</span></button>
+<div class="scene-tag" id="day-label"></div>
+<div id="fishing-ui" class="fishing-ui"></div>
+<div id="fight" class="fight" hidden></div>
+<div id="fight-feedback" class="fight-feedback" role="status"></div>
+</section>
+<nav class="nav" id="nav" aria-label="游戏导航"></nav>
+<footer><span>PIXEL ANGLER</span><span id="save-state">本地存档</span></footer>
+</main>
+<dialog id="panel" aria-labelledby="panel-title"><header class="panel-top"><h2 id="panel-title"></h2><form method="dialog"><button aria-label="关闭">×</button></form></header><div class="panel-body" id="panel-body"></div></dialog>
+<dialog id="detail" class="fish-detail" aria-labelledby="detail-title"><header class="panel-top"><h2 id="detail-title"></h2><form method="dialog"><button aria-label="关闭鱼卡详情">×</button></form></header><div class="panel-body" id="detail-body"></div></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
