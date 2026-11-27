@@ -46,7 +46,7 @@ function tree(ctx,x,y,h,colors,rng,pink=false) {
   }
 }
 
-function landscape(ctx,p) {
+function landscape(ctx,p,weather='calm') {
   const rng=random(8649);
   const [a,b,c,d]=p.sky;
   for(let y=0;y<horizon;y++){
@@ -58,7 +58,7 @@ function landscape(ctx,p) {
     rect(ctx,i%4===0?'#ffc4a1':'#95748f',x,y,i%6===0?2:1,1);
   }
   const sunX=315,sunY=67;
-  for(let y=-22;y<=22;y++){
+  for(let y=-22;weather!=='moon'&&weather!=='rain'&&y<=22;y++){
     const half=Math.sqrt(23**2-y*y);
     rect(ctx,mix('#fff1ba','#e78d7c',(y+22)/49),sunX-half,sunY+y,half*2,1);
   }
@@ -109,40 +109,132 @@ function landscape(ctx,p) {
   }
 }
 
-function fisherman(ctx,time,active,tension){
-  const x=377,y=171;
-  rect(ctx,'#222b3b',x-28,y+17,124,5);
-  for(let i=0;i<12;i++){
-    const px=x-27+i*10;
-    rect(ctx,i%2?'#9b6651':'#ae7858',px,y+11,9,5);
-    rect(ctx,'#d6996b',px,y+11,9,1);
+const ROD_SCENE_COLORS={
+  spring:{base:['#70a456','#d6f39c','#654552'],high:['#b97488','#ffcfda','#527849']},
+  summer:{base:['#c34d44','#ff9d5d','#663742'],high:['#4065a4','#8ddfff','#3b4262']},
+  autumn:{base:['#ce7439','#ffc178','#71443a'],high:['#c1994b','#ffdf8a','#7c502a']},
+  winter:{base:['#aecddd','#eefcff','#42628a'],high:['#3f62a1','#8fe4ff','#353b63']}
+};
+function pier(ctx,time,weather,y){
+  const lit=weather==='moon'||weather==='rain';
+  const deck=y+12, lamp=400;
+  for(let i=0;i<14;i++){
+    const wave=Math.sin(time*2+i*.7);
+    rect(ctx,i%3?'#1b2e40':'#3e4250',350+i*7+wave*2,deck+7+i%5*2,7+i%4*3,1);
   }
-  for(const px of [x-24,x+14,x+53,x+86]){
-    rect(ctx,'#44303a',px,y+14,4,14);
-    rect(ctx,'#bd8560',px,y+10,4,3);
+  for(const px of [352,390,429,464]){
+    rect(ctx,'#24303c',px+1,deck+7,4,16);
+    rect(ctx,'#493541',px,deck+4,3,12);
+    rect(ctx,'#7e594d',px,deck+5,1,10);
+    for(let row=0;row<3;row++) rect(ctx,'#344353',px-2+Math.sin(time*2+row),deck+16+row*2,7-row,1);
   }
-  rect(ctx,'#352f40',x-5,y+5,9,7);
-  rect(ctx,'#775160',x-1,y+4,4,5);
-  rect(ctx,'#ae644d',x-6,y-6,11,12);
-  rect(ctx,'#e19859',x-5,y-5,6,8);
-  rect(ctx,'#f7b47b',x-7,y-13,8,8);
-  rect(ctx,'#b57556',x-1,y-12,4,8);
-  rect(ctx,'#2c283b',x-7,y-10,2,2);
-  rect(ctx,'#733f44',x-11,y-15,18,3);
-  rect(ctx,'#dc995b',x-7,y-20,11,5);
-  rect(ctx,'#f6be76',x-6,y-20,8,2);
-  rect(ctx,'#e49b67',x-10,y-3,8,3);
-  const bend=tension/100;
-  const tipX=(active?x-38:x-28)-bend*4;
-  const tipY=(active?y-22:y-30)+bend*15+Math.sin(time*(bend>.8?24:5))*1.5;
-  for(let i=0;i<=36;i++){
-    const t=i/36;
+  if(lit){
+    for(let row=0;row<10;row++){
+      const shimmer=(Math.sin(time*5+row*2)+1)/2;
+      const offset=Math.sin(time*2+row)*4;
+      ctx.globalAlpha=(1-row/12)*(.12+.23*shimmer);
+      rect(ctx,row%3?'#e4a862':'#ffe5a1',lamp-3-row+offset,deck+10+row*3,6+row*2,1);
+    }
+    ctx.globalAlpha=1;
+  }
+  rect(ctx,'#302638',348,deck+4,132,5);
+  rect(ctx,'#684352',348,deck+4,132,1);
+  for(let i=0;i<14;i++){
+    const px=348+i*10;
+    rect(ctx,i%2?'#a67558':'#b98361',px,deck,9,5);
+    rect(ctx,i%2?'#d7976d':'#e4ab7c',px,deck,9,1);
+    rect(ctx,'#80584d',px+1+i%3,deck+3,5-i%2,1);
+    rect(ctx,'#d19b70',px+3,deck+2,3+i%4,1);
+    if(i%3===0) rect(ctx,'#494052',px+1,deck+1,1,1);
+  }
+  // Bucket staves, hoops and handle.
+  rect(ctx,'#342931',390,deck-9,10,10);
+  rect(ctx,'#794f41',391,deck-8,8,8);
+  rect(ctx,'#b5815a',392,deck-7,2,6);
+  rect(ctx,'#4d4450',391,deck-3,8,1);
+  rect(ctx,'#c18b65',391,deck-9,8,2);
+  pixelLine(ctx,'#c39b75',390,deck-7,392,deck-12);
+  rect(ctx,'#c39b75',392,deck-12,5,1);
+  pixelLine(ctx,'#c39b75',396,deck-12,399,deck-7);
+  if(lit){
+    ctx.globalAlpha=.17+.03*Math.sin(time*6);
+    rect(ctx,'#ffc07a',lamp-7,deck-13,17,11);
+    rect(ctx,'#ffbf72',lamp-11,deck-10,25,6);
+    rect(ctx,'#ffbf72',lamp-12,deck+1,26,3);
+    ctx.globalAlpha=1;
+  }
+  rect(ctx,'#463043',lamp-2,deck-10,7,11);
+  rect(ctx,'#463043',lamp,deck-12,3,2);
+  rect(ctx,'#bc8958',lamp-3,deck-9,9,2);
+  rect(ctx,lit?'#ffc170':'#957655',lamp-1,deck-7,5,6);
+  rect(ctx,lit?'#fff2af':'#cba771',lamp+1,deck-6,2,4);
+  rect(ctx,'#a8724c',lamp-3,deck-1,9,2);
+}
+
+function fisherman(ctx,time,active,tension,rod,weather){
+  const x=377,y=171,bob=Math.sin(time*2.4)>.35?-1:0;
+  pier(ctx,time,weather,y);
+  rect(ctx,'#473344',x-8,y+11,18,1);
+  rect(ctx,'#433b50',x-5,y+4,4,7);
+  rect(ctx,'#544355',x+2,y+4,4,7);
+  rect(ctx,'#251f34',x-7,y+10,6,2);
+  rect(ctx,'#251f34',x+1,y+10,7,2);
+  rect(ctx,'#a56e57',x-6,y+10,4,1);
+  rect(ctx,'#a56e57',x+2,y+10,4,1);
+
+  const upper=y+bob;
+  rect(ctx,'#634452',x-6,upper-6,12,12);
+  rect(ctx,'#926651',x-5,upper-4,10,9);
+  rect(ctx,'#d99a60',x-4,upper-4,4,8);
+  rect(ctx,'#e8af74',x-3,upper,3,3);
+  rect(ctx,'#614651',x+2,upper,3,4);
+  rect(ctx,'#f7bf88',x-7,upper-13,8,7);
+  rect(ctx,'#925c50',x-1,upper-13,4,7);
+  rect(ctx,'#302b3d',x-7,upper-11,2,1);
+  rect(ctx,'#a64d55',x-6,upper-7,11,3);
+  rect(ctx,'#df6d67',x-5,upper-7,8,1);
+  rect(ctx,'#c45760',x+3,upper-5,3,5);
+  rect(ctx,'#713f45',x-11,upper-15,18,3);
+  rect(ctx,'#f1be78',x-10,upper-15,16,1);
+  rect(ctx,'#bb7f50',x-7,upper-20,11,5);
+  rect(ctx,'#f6cf82',x-6,upper-20,8,1);
+  rect(ctx,'#e7ad69',x-7,upper-19,2,3);
+  rect(ctx,'#844f48',x-7,upper-16,11,1);
+  rect(ctx,'#c58462',x-9,upper-4,7,3);
+  rect(ctx,'#f2b279',x-10,upper-3,3,2);
+
+  const trident=rod?.id==='rod_05'||rod?.id==='rod_23';
+  const carbon=rod?.id==='rod_04';
+  const high=rod?.rarity==='SSR'||rod?.rarity==='SR';
+  const seasonal=ROD_SCENE_COLORS[rod?.season]??ROD_SCENE_COLORS.spring;
+  const [shaft,highlight,handle]=trident?[rod.id==='rod_23'?'#c59553':'#b7433d','#ffe59a','#644049']:
+    carbon?['#342839','#f26960','#85424d']:rod?.id==='rod_02'?['#3b8892','#b5ebe0','#34505e']:seasonal[high?'high':'base'];
+  const bend=tension/100,length=rod?.rarity==='SSR'?7:rod?.rarity==='SR'?4:0;
+  const tipX=(active?x-38:x-28)-bend*4-length;
+  const tipY=(active?upper-22:upper-30)+bend*15+Math.sin(time*(bend>.8?24:5))*1.5;
+  for(let i=0;i<=40;i++){
+    const t=i/40;
     const px=x-9+(tipX-x+9)*t;
-    const py=y-2+(tipY-y+2)*t-bend*26*t*(1-t);
-    rect(ctx,i<10?'#c78958':'#e7b67f',px,py,1,1);
+    const py=upper-2+(tipY-upper+2)*t-bend*26*t*(1-t);
+    rect(ctx,i<8?handle:i%7===0?highlight:shaft,px,py,1,1);
+    if(rod?.rarity==='SSR'&&i<27) rect(ctx,shaft,px,py+1,1,1);
+  }
+  if(trident){
+    rect(ctx,shaft,tipX-1,tipY,5,1);
+    for(let prong=0;prong<3;prong++) rect(ctx,highlight,tipX-1+prong*2,tipY-(prong===1?3:2),1,3);
+  } else if(rod?.rarity==='SSR') rect(ctx,highlight,tipX-1,tipY,3,1);
+  if(rod?.rarity==='SSR'){
+    const drift=(time*1.45)%1;
+    const priorAlpha=ctx.globalAlpha;
+    ctx.globalAlpha=.25+.35*(1-drift);
+    rect(ctx,highlight,tipX-2-drift*3,tipY-2-drift*3,1,1);
+    ctx.globalAlpha=.32;
+    rect(ctx,'#fff4cc',tipX+2,tipY-1-drift*3,1,1);
+    ctx.globalAlpha=priorAlpha;
   }
   return [tipX,tipY];
 }
+
 function pixelLine(ctx,color,x,y,a,b){
   const steps=Math.max(Math.abs(a-x),Math.abs(b-y),1);
   for(let i=0;i<=steps;i++) rect(ctx,color,x+(a-x)*i/steps,y+(b-y)*i/steps,1,1);
@@ -156,6 +248,10 @@ const FISH_PROFILES = [
   [8,3,11,'#865831','flat'], [8,4,9,'#ffcc91','spots'], [9,4,9,'#ffda78','dragon'], [9,2,10,'#d5b7b5','loach'],
   [7,4,9,'#e5fcff','cod'], [7,4,9,'#596a93','seal'], [6,5,9,'#e8fd9c','lantern'], [9,4,10,'#d5f8ff','dragon'],
   [10,5,11,'#ffd785','dragon'],
+  [9,4,10,'#deffb5','dragon'], [9,2,10,'#ffeb79','eel'], [6,4,12,'#fff08c','crab'], [10,5,11,'#d1f7ff','dragon'],
+  [8,3,9,'#d4eef2','stripe'], [9,3,10,'#303c33','loach'], [9,3,10,'#cbdcdc','whisker'], [10,4,10,'#d28b63','bars'],
+  [7,5,9,'#f0c788','spots'], [6,5,9,'#fff0d4','lion'], [6,6,9,'#76543f','puffer'], [9,4,10,'#d1ebf2','stripe'],
+  [5,6,9,'#e5f1f2','seal'], [9,3,10,'#a8c5eb','ray'], [11,2,11,'#fbd5dd','eel'], [9,4,10,'#e4a0bd','squid'],
 ] as const;
 
 export const FISH_NOTES = [
@@ -184,11 +280,16 @@ export const FISH_NOTES = [
   '灯笼鱼腹部的发光器能帮助它融入从上方照下来的微光。',
   '老渔夫说，冰龙睁眼时，冰层下面会亮起两粒蓝色星点。',
   '鱼王只在每日讨伐中出现，它的金色鳍刺在深水里宛如王冠。',
+  ...Array(4).fill('每日讨伐限定的传说鱼。'),
+  '银亮的鱼身掠过湖面，像一道细细的闪光。', '暗绿鱼纹藏在湖岸的阴影里。', '月色落下时，湖底偶尔浮现灰蓝长影。', '沉铜色的大鱼一翻身，整片湖面都起了波纹。',
+  '鱼身的斑点很像浅滩碎石。', '扇状长鳍在珊瑚间舒展，靠近时留意放电预警。', '满身尖刺的浅滩鱼会用防御技能拖慢收线。', '它的蓝背偶尔在浅滩外缘一闪而过。',
+  '这张鱼卡上的圆盘轮廓特别醒目。', '宽展的轮廓像一对掠过深水的翅膀。', '银白长影随月色浮现，像深水里的丝带。', '裂隙里隐约可见紫红触腕，潜行时记得松手。',
 ];
 
+const NEW_FISH_PROFILES=[1,5,7,0,3,2,4,5,3,7,8,1, 4,2,12,13,17,11,16,15,13,10,15,12, 38,22,19,3,14,38,22,21,6,11,29,23];
 export function fishSprite(ctx,x,y,color,scale=2,variant='fish_01',paint=rect) {
   const id=Number(variant.slice(-2));
-  const [width,height,center,accent,pattern]=FISH_PROFILES[id-1];
+  const [width,height,center,accent,pattern]=FISH_PROFILES[id-1]??FISH_PROFILES[NEW_FISH_PROFILES[id-42]];
   const dot=(px,py,shade)=>paint(ctx,shade,x+px*scale,y+py*scale,scale,scale);
   const ink='#19283a';
   const dark=mix(color,ink,.48);
@@ -196,6 +297,26 @@ export function fishSprite(ctx,x,y,color,scale=2,variant='fish_01',paint=rect) {
   const thin=['eel','saury','loach'].includes(pattern);
   const shell=pattern==='turtle'||pattern==='crab';
   const mid=7;
+  if(pattern==='ray'){
+    for(let row=0;row<9;row++){
+      const wing=10-Math.abs(row-4)*2;
+      for(let px=-wing;px<=wing;px++) dot(center+px,3+row,Math.abs(px)>wing-2?accent:color);
+    }
+    for(let i=0;i<7;i++) dot(center+5+i,8+Math.floor(i/2),dark);
+    dot(center-4,6,ink);return;
+  }
+  if(pattern==='squid'){
+    for(let row=0;row<7;row++){
+      const half=2+Math.min(row,6-row);
+      for(let px=-half;px<=half;px++) dot(8+px,3+row,px<0?accent:color);
+      dot(12+row,3+row,accent);
+      dot(14+row,5+row, row%2?accent:color);
+    }
+    dot(11,6,ink);return;
+  }
+  if(pattern==='lion'){
+    for(let i=0;i<8;i++) for(let h=0;h<3+i%3;h++) dot(6+i,3-h,i%2?accent:dark);
+  }
   if(pattern==='crab'){
     for(const direction of [-1,1]){
       for(let leg=0;leg<4;leg++){
@@ -246,6 +367,7 @@ export function fishSprite(ctx,x,y,color,scale=2,variant='fish_01',paint=rect) {
       let shade=dy===-half?dark:dy===half?dark:dy===half-1?mix(color,accent,.52):color;
       if(shell && (px+py)%5===0) shade=accent;
       if(pattern==='bars' && px%4===0) shade=mix(color,accent,.55);
+      if(pattern==='lion' && px%3===0) shade=accent;
       if((pattern==='stripe'||pattern==='saury') && dy===0) shade=accent;
       if(pattern==='spots' && (px*3+py*7)%11<2) shade=accent;
       if(pattern==='patch' && (Math.floor(px/3)+Math.floor(py/3))%4===0) shade=accent;
@@ -305,17 +427,27 @@ export function rodPortrait(rod){
   canvas.width=32;canvas.height=32;
   const ctx=canvas.getContext('2d');
   const index=Number(rod.id.slice(-2))-1;
-  const [shaft,light,handle]=[
-    ['#a17946','#f7ce88','#5b4336'],['#367c7d','#b9ebd3','#31515e'],
-    ['#488966','#b7ed92','#663f59'],['#37374a','#9b9ba8','#b24657'],
-    ['#ad6e35','#ffe28c','#26616f']
-  ][index];
+  const seasonal={spring:['#488966','#d4ed95','#ac718e'],summer:['#9c4f47','#ffc16b','#553d58'],autumn:['#a36e3a','#ffe099','#754133'],winter:['#466b96','#b2edf7','#435374']};
+  const classic={
+    N:['#a17946','#f7ce88','#5b4336'],R:['#367c7d','#b9ebd3','#31515e'],
+    SR:['#657b91','#d2e0eb','#39475c'],SSR:['#ad6e35','#ffe28c','#26616f']
+  };
+  const [shaft,light,handle]=seasonal[rod.season]??classic[rod.rarity]??classic.N;
   pixelLine(ctx,'#111d2a',6,27,24,7);
   pixelLine(ctx,shaft,7,26,25,6);
   pixelLine(ctx,light,8,26,26,6);
   pixelLine(ctx,handle,6,27,12,21);
   pixelLine(ctx,handle,7,28,13,22);
-  if(index===0||index===2){
+  if(rod.id==='rod_05'||rod.id==='rod_23'){
+    pixelLine(ctx,shaft,20,10,26,11);
+    pixelLine(ctx,light,18,9,23,4);
+    pixelLine(ctx,light,22,9,28,2);
+    pixelLine(ctx,light,26,11,31,6);
+    rect(ctx,'#d6ffff',18,13,2,2);
+  } else if(index>=5){
+    for(let n=0;n<(index%5)+1;n++) rect(ctx,n%2?light:handle,11+n*3,22-n*3,3,2);
+    if(rod.rarity==='SSR') rect(ctx,light,26,3,4,4);
+  } else if(index===0||index===2){
     for(const [x,y] of [[13,20],[17,15],[22,10]]) rect(ctx,index===0?'#6f513c':'#e1f4aa',x,y,3,2);
     if(index===2){rect(ctx,'#f1b0d0',22,12,3,2);rect(ctx,'#90d58e',24,10,3,2);}
   } else if(index===1){
@@ -325,12 +457,6 @@ export function rodPortrait(rod){
     rect(ctx,'#e7be83',10,20,4,4);
   } else if(index===3){
     for(const [x,y] of [[12,21],[16,17],[21,11],[25,7]]) rect(ctx,'#f36667',x,y,3,2);
-  } else {
-    pixelLine(ctx,shaft,20,10,26,11);
-    pixelLine(ctx,light,18,9,23,4);
-    pixelLine(ctx,light,22,9,28,2);
-    pixelLine(ctx,light,26,11,31,6);
-    rect(ctx,'#d6ffff',18,13,2,2);
   }
   return canvas.toDataURL();
 }
@@ -396,6 +522,82 @@ function paintJellies(ctx,time){
   }
 }
 
+function createWeatherPainter(){
+  const rng=random(9373);
+  const rain=Array.from({length:220},()=>[rng()*W,rng()*H,80+rng()*105]);
+  const surface=Array.from({length:50},()=>[rng()*W,horizon+8+rng()*(H-horizon-8),rng()]);
+  let storm=false, lightningAt=0, lightningX=0;
+  return (ctx,time,weather)=>{
+    if(weather!=='rain') storm=false;
+    if(weather==='sunny'){
+      for(let y=-31;y<=-7;y++){
+        const half=Math.floor(Math.sqrt(32**2-y*y));
+        const inner=Math.abs(y)<23?Math.ceil(Math.sqrt(23**2-y*y)):0;
+        ctx.globalAlpha=(1-Math.abs(y)/32)*.15;
+        rect(ctx,'#ffe0a0',315-half,67+y,half-inner,1);
+        rect(ctx,'#ffe0a0',315+inner,67+y,half-inner,1);
+      }
+      for(const [x,y,seed] of surface.slice(0,16)){
+        const twinkle=Math.sin(time*2.6+seed*37);
+        if(twinkle<.24) continue;
+        ctx.globalAlpha=twinkle*.52;
+        rect(ctx,'#ffd18c',x+Math.sin(time+seed*8)*2,y,seed>.7?3:2,1);
+      }
+      ctx.globalAlpha=1;
+      const flight=time%13;
+      if(flight<5){
+        for(let i=0;i<3;i++){
+          const x=W+18-flight*(W+36)/5+i*11;
+          const y=32+i*6+Math.sin(time*2+i)*3;
+          const wing=Math.sin(time*12+i)>0?-2:1;
+          rect(ctx,'#33445e',x-3,y+wing,3,1);rect(ctx,'#33445e',x,y,2,1);
+          rect(ctx,'#33445e',x+2,y+wing,3,1);
+        }
+      }
+    } else if(weather==='rain'){
+      ctx.globalAlpha=.28;rect(ctx,'#182b48',0,0,W,H);
+      ctx.globalAlpha=.7;
+      for(const [sx,sy,speed] of rain){
+        const x=(sx+time*speed*.38)%W,y=(sy+time*speed)%H;
+        pixelLine(ctx,'#a9cbe4',x,y,x-3,y-7);
+      }
+      for(const [x,y,seed] of surface){
+        const age=(time*1.8+seed)%1, spread=2+age*7;
+        ctx.globalAlpha=(1-age)*.65;
+        rect(ctx,'#b7d7e7',x-spread,y,spread*2,1);
+        if(age>.3) rect(ctx,'#8eb6d4',x-spread*.7,y+2,spread*1.4,1);
+      }
+      if(!storm){storm=true;lightningAt=time+3+rng()*4;lightningX=140+rng()*260;}
+      const elapsed=time-lightningAt;
+      if(elapsed>=0&&elapsed<.13){
+        ctx.globalAlpha=.36*(1-elapsed/.13);rect(ctx,'#ffffff',0,0,W,H);
+        ctx.globalAlpha=.87;
+        pixelLine(ctx,'#f2f9ff',lightningX,1,lightningX-13,24);
+        pixelLine(ctx,'#f2f9ff',lightningX-13,24,lightningX+1,26);
+        pixelLine(ctx,'#f2f9ff',lightningX+1,26,lightningX-21,55);
+      } else if(elapsed>=.13){lightningAt=time+3+rng()*5;lightningX=140+rng()*260;}
+      ctx.globalAlpha=1;
+    } else if(weather==='moon'){
+      ctx.globalAlpha=.61;rect(ctx,'#0b173f',0,0,W,H);ctx.globalAlpha=1;
+      for(let y=-14;y<=14;y++){
+        const half=Math.floor(Math.sqrt(15**2-y*y));
+        rect(ctx,y<3?'#ffedcc':'#e7e1d9',395-half,39+y,half*2+1,1);
+      }
+      for(let i=0;i<35;i++){
+        const y=horizon+4+i*3;
+        const glint=Math.sin(i*3+time*2.3);
+        ctx.globalAlpha=.28+.24*glint;
+        rect(ctx,'#d5e3f8',395+Math.sin(i*7.1)*(8+i*.45)-i*.9,y,3+i*.56,1);
+      }
+      for(const [x,y,seed] of surface.slice(0,25)){
+        ctx.globalAlpha=.36+.31*Math.sin(time*2+seed*32);
+        rect(ctx,'#ffd778',(x+time*(2+seed*4))%W,y-27+Math.sin(time+seed*8)*8,seed>.8?2:1,1);
+      }
+      ctx.globalAlpha=1;
+    }
+  };
+}
+
 export function createScene(canvas: HTMLCanvasElement){
   canvas.width=W;canvas.height=H;
   const ctx=canvas.getContext('2d');
@@ -405,10 +607,11 @@ export function createScene(canvas: HTMLCanvasElement){
   let previous='';
   const rng=random(654);
   const particles=Array.from({length:40},()=>[rng()*W,rng()*H,rng(),rng()]);
-  return (time,season,phase,power,caught,tension=0,reeling=false,flight=1,fighting=null,spot='lake')=>{
+  const paintWeather=createWeatherPainter();
+  return (time,season,phase,power,caught,tension=0,reeling=false,flight=1,fighting=null,spot='lake',weather='calm',rod=null)=>{
     const p=SPOT_PALETTES[spot]??PALETTES[season];
-    const key=spot+season;
-    if(previous!==key){landscape(bg,p);paintSpotDetails(bg,spot);previous=key;}
+    const key=spot+season+weather;
+    if(previous!==key){landscape(bg,p,weather);paintSpotDetails(bg,spot);previous=key;}
     ctx.drawImage(backdrop,0,0);
     for(let i=0;i<28;i++){
       const y=116+i*3.6,x=(i*97+time*(i%4+1)*2)%W;
@@ -420,7 +623,8 @@ export function createScene(canvas: HTMLCanvasElement){
       if(season!==1 || Math.sin(time*2+i)>.08) rect(ctx,p.fx,px,py,i%4===0?2:1,i%4===0?2:1);
     });
     if(spot==='abyss') paintJellies(ctx,time);
-    const [tipX,tipY]=fisherman(ctx,time,!['idle','charge','result'].includes(phase),tension);
+    paintWeather(ctx,time,weather);
+    const [tipX,tipY]=fisherman(ctx,time,!['idle','charge','result'].includes(phase),reeling?Math.min(110,tension+24):tension,rod,weather);
     if(!['wait','bite','fight','jump'].includes(phase)) return;
     const bx=279-power*80+Math.sin(time*4)*(phase==='fight'?7:1)+(fighting?.position??0)*58;
     const by=148+Math.sin(time*5)*1.5+(phase==='bite'?3:0);
@@ -447,11 +651,11 @@ export function createScene(canvas: HTMLCanvasElement){
       }
       if(fighting){
         const rush=fighting.stance==='rush';
-        const swimX=bx+Math.sin(time*(rush?49:4))*(rush?6:4);
-        const swimY=by+9+Math.sin(time*8)*1.8;
+        const swimX=bx+Math.sin(time*(rush?83:4))*(rush?11:4);
+        const swimY=by+9+Math.sin(time*(rush?71:8))*(rush?3.5:1.8);
         if(fighting.fish.loot) treasureSprite(ctx,fighting.fish.loot,swimX,swimY);
         else if(!(fighting.skills[fighting.skillIndex]==='ambush'&&fighting.skillPhase==='active')){
-          centeredFish(ctx,fighting.fish,swimX,swimY,fighting.boss?2:1,rush?'#e94e61':fighting.fish.color);
+          centeredFish(ctx,fighting.fish,swimX,swimY,fighting.boss?2:1,rush||fighting.phaseTwo?'#e94e61':fighting.fish.color);
         }
         if(fighting.stance==='warn'){
           rect(ctx,'#422a23',bx-4,by-21,8,12);
@@ -472,7 +676,7 @@ export function createScene(canvas: HTMLCanvasElement){
       else centeredFish(ctx,caught.fish,bx,by-rise*44,2);
       for(let i=0;i<22;i++){
         const angle=i*2.4;
-        rect(ctx,caught.kind||caught.card.crown?'#ffd272':'#b1e4eb',bx+Math.cos(angle)*rise*(7+i),by-rise*(4+i%12*4),2,2);
+        rect(ctx,caught.kind||caught.card?.crown?'#ffd272':'#b1e4eb',bx+Math.cos(angle)*rise*(7+i),by-rise*(4+i%12*4),2,2);
       }
     }
   };
