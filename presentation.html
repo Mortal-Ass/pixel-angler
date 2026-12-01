@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1318">
+<title>像素渔场：鱼卡物语 · 项目答辩</title>
+<style>
+:root{color-scheme:dark;--night:#161f26;--sea:#0d1318;--paper:#f4e7c5;--card:#efe0bc;--wood:#5c3a21;--ink:#2b1a0e;--gold:#f7d060;--cyan:#96e2ed;--red:#8b261d;--green:#2e6b3e;--edge:#425563;--white:#f9eace}
+*{box-sizing:border-box;border-radius:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sea);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+button,a{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:2px dashed currentColor;outline-offset:4px}
+.deck{position:relative;width:min(calc(100vw - 24px),calc((100dvh - 24px)*16/9),1440px);aspect-ratio:16/9;margin:0 auto;container-type:inline-size}
+body{display:grid;min-height:100dvh;place-items:center}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;gap:2cqw;padding:3.5cqw 4.5cqw 7.6cqw;background:var(--paper);border:2px solid var(--wood);box-shadow:4px 4px 0 #11161f;font-size:clamp(12px,1.62cqw,18px);line-height:1.5}
+.slide.entering{animation:arrive 150ms steps(4,end) both}
+@keyframes arrive{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.slide.dark{background:var(--night);border-color:var(--edge);color:var(--paper)}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+h1,h2{font-size:clamp(22px,3.38cqw,42px);line-height:1.17}
+h3{font-size:clamp(15px,1.92cqw,22px);line-height:1.28}
+.banner{display:flex;align-items:center;gap:1.1cqw;color:var(--white);background:var(--wood);padding:1.2cqw 1.5cqw;border:2px solid #3b2414;box-shadow:3px 3px 0 #3b2414}
+.banner .pixel{width:2.6cqw;height:2.6cqw;min-width:22px;min-height:22px;color:var(--gold)}
+.pixel{width:34px;height:34px;flex:none;shape-rendering:crispEdges}
+.layout{flex:1;min-height:0;display:grid;gap:1.45cqw;align-content:center}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{display:grid;align-content:start;gap:.65cqw;padding:1.45cqw;background:var(--card);border:2px solid var(--wood);box-shadow:3px 3px 0 #3b2414;min-width:0}
+.tile .pixel{color:var(--wood);width:clamp(22px,3cqw,38px);height:clamp(22px,3cqw,38px)}
+.tile.pro .pixel,.green{color:var(--green)}
+.tile.risk .pixel,.red{color:var(--red)}
+.tile ul{padding-left:1.25em}
+.flow{list-style:none;padding:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.25cqw}
+.flow li{position:relative}
+.flow li:not(:last-child)::after{content:"→";position:absolute;top:42%;left:calc(100% + .25cqw);color:var(--wood);font-weight:800}
+.takeaway{border-top:2px solid var(--wood);padding-top:.65cqw;color:var(--green);font-weight:700}
+.timeline{padding:0;list-style:none}
+.timeline li{grid-template-columns:8em 1fr;align-items:center;border-left:5px solid var(--wood)}
+.timeline b{color:var(--red)}
+.cover{display:grid;grid-template-columns:1fr 34%;align-items:center;gap:3cqw}
+.cover h1,.closing h2{color:var(--gold)}
+.kicker{font-weight:700;color:var(--cyan);letter-spacing:.13em;font-size:clamp(10px,1.3cqw,15px)}
+.cover-copy,.closing-copy{display:grid;gap:1.25cqw}
+.cover-art{width:100%;height:auto;color:var(--cyan);shape-rendering:crispEdges}
+.byline{display:flex;flex-wrap:wrap;gap:1.9cqw;margin-top:1cqw;padding-top:1cqw;border-top:1px solid var(--edge)}
+.byline strong{color:var(--cyan)}
+.byline [contenteditable]{display:inline-block;padding:0 .3em;border-bottom:1px dashed var(--edge);min-width:4em}
+.closing{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3cqw}
+.closing ul{padding-left:1.25em}
+.play{width:max-content;max-width:100%;display:inline-block;text-decoration:none;padding:.42em .8em;background:var(--gold);color:var(--ink);border:2px solid #aa7930;box-shadow:3px 3px 0 #11161f;font-weight:800}
+.fallback,.thanks{color:var(--cyan)}
+.qr{color:var(--paper);text-align:center;font-size:clamp(10px,1.3cqw,14px)}
+.qr svg{display:block;width:min(15.5cqw,156px);height:auto;margin:0 auto .6em;border:2px solid var(--edge)}
+.controls{position:absolute;z-index:2;bottom:1.25cqw;left:2cqw;right:2cqw;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1cqw;align-items:center;background:#161f26;color:var(--paper);border:2px solid var(--edge);padding:.5cqw .75cqw;box-shadow:3px 3px 0 #11161f;font-size:clamp(10px,1.1cqw,14px);transition:opacity 150ms}
+.controls.is-idle:not(:hover):not(:focus-within){opacity:.55}
+.current{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.navigation,.tools,.progress{display:flex;align-items:center;justify-content:center;gap:.5em}
+.tools{justify-content:flex-end}
+.tools small{color:#bad4df;white-space:nowrap}
+.controls button{background:#26343e;color:var(--paper);border:1px solid #668290;padding:.25em .55em;white-space:nowrap}
+.controls button:disabled{color:#96a5ac;border-color:#425563}
+.progress .pip{width:1em;height:1.15em;padding:0}
+.progress .pip[aria-current="step"]{background:var(--gold);border-color:#aa7930}
+@media(max-width:768px){
+ body{display:block;min-height:100dvh}
+ .deck{width:100%;min-height:100dvh;aspect-ratio:auto}
+ .slide{position:relative;min-height:100dvh;padding:18px 16px 108px;gap:17px;font-size:16px}
+ h1,h2{font-size:clamp(25px,6vw,36px)}
+ h3{font-size:20px}
+ .banner{gap:10px;padding:9px}
+ .layout{gap:12px}
+ .tile{gap:7px;padding:11px}
+ .three{grid-template-columns:1fr}
+ .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .flow li:not(:last-child)::after{content:none}
+ .cover,.closing{grid-template-columns:1fr;gap:15px}
+ .cover-art{width:min(220px,60vw);justify-self:center}
+ .cover-copy,.closing-copy{gap:10px}
+ .timeline li{grid-template-columns:1fr}
+ .qr svg{width:156px}
+ .controls{position:fixed;bottom:8px;left:8px;right:8px;grid-template-columns:minmax(0,1fr) auto;padding:6px 8px;gap:5px;font-size:12px}
+ .navigation{grid-row:2;grid-column:1/-1;flex-wrap:wrap}
+ .tools small{display:none}
+}
+@media(max-width:410px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" shape-rendering="crispEdges">
+ <symbol id="fish" viewBox="0 0 24 24"><path fill="currentColor" d="M2 7h3v2h3V7h3V5h7v2h3v3h2v4h-2v3h-3v2h-7v-2H8v-2H5v2H2z"/><path fill="#161f26" d="M17 9h3v3h-3z"/><path fill="#f7d060" d="M10 13h5v2h-5z"/></symbol>
+ <symbol id="rod" viewBox="0 0 24 24"><path fill="currentColor" d="M2 19h3v-3h3v-3h3v-3h3V7h3V4h5v9h-2V6h-2v3h-3v3h-3v3H9v3H6v3H2z"/></symbol>
+ <symbol id="stamp" viewBox="0 0 24 24"><path fill="currentColor" d="M5 2h14v3h3v14h-3v3H5v-3H2V5h3z"/><path fill="#efe0bc" d="M6 11h3v3h3v-3h3V8h3v4h-3v3h-3v3H9v-3H6z"/></symbol>
+ <symbol id="chest" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4h18v3h2v13H1V7h2z"/><path fill="#f7d060" d="M3 10h18v2h-7v4h-4v-4H3z"/></symbol>
+ <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M11 2h8l-5 8h7L9 23l2-9H4z"/></symbol>
+ <symbol id="screen" viewBox="0 0 24 24"><path fill="currentColor" d="M2 3h20v14h-9v3h5v2H6v-2h5v-3H2z"/><path fill="#efe0bc" d="M5 6h14v8H5z"/></symbol>
+</svg>
+<main class="deck" aria-label="像素渔场项目答辩">
+ <section class="slide cover dark" data-title="像素渔场：鱼卡物语" aria-labelledby="s1">
+  <div class="cover-copy">
+   <p class="kicker">项目答辩 · PIXEL ANGLER</p>
+   <h1 id="s1" tabindex="-1">像素渔场：鱼卡物语</h1>
+   <p>Pixel Angler: Card Chronicles<br>纯 Web 像素收集钓鱼游戏（v1.0.0）</p>
+   <div class="byline">
+    <span><strong>汇报人</strong> <span contenteditable="plaintext-only" aria-label="汇报人">填写姓名</span></span>
+    <span><strong>日期</strong> <span contenteditable="plaintext-only" aria-label="汇报日期">填写日期</span></span>
+   </div>
+  </div>
+  <svg class="cover-art" viewBox="0 0 112 104" role="img" aria-label="星空下的像素鱼与钓竿">
+   <path fill="#0d1318" stroke="#425563" stroke-width="2" d="M1 1h110v102H1z"/>
+   <path fill="#f7d060" d="M22 17h3v4h4v3h-4v4h-3v-4h-4v-3h4zM91 13h3v3h-3zM80 29h2v2h-2zM12 38h3v3h-3z"/>
+   <path fill="#26343e" d="M4 70h104v30H4z"/>
+   <path fill="#425563" d="M7 74h17v2H7zm73 5h25v2H80zM17 91h21v2H17zm65 1h15v2H82z"/>
+   <use href="#rod" x="45" y="12" width="57" height="57" style="color:#f7d060"/>
+   <path fill="#96e2ed" d="M92 42h2v20h-2zM89 61h5v2h-5z"/>
+   <use href="#fish" x="16" y="37" width="62" height="62"/>
+  </svg>
+ </section>
+ <section class="slide" data-title="选题背景与核心定位" aria-labelledby="s2" hidden>
+  <header class="banner"><svg class="pixel" aria-hidden="true"><use href="#screen"/></svg><h2 id="s2" tabindex="-1">选题背景与核心定位</h2></header>
+  <div class="layout two">
+   <article class="tile risk"><svg class="pixel" aria-hidden="true"><use href="#bolt"/></svg><h3>传统轻量网页小游戏</h3><ul><li>点得快，操作选择往往少。</li><li>单局奖励缺少长期用途。</li><li>外部资源影响离线演示。</li></ul></article>
+   <article class="tile pro"><svg class="pixel" aria-hidden="true"><use href="#fish"/></svg><h3>Pixel Angler 的定位</h3><ul><li>浏览器即点即玩，手钓有操作感。</li><li>鱼卡连接收集、经营与装备成长。</li><li>单文件运行，零外部依赖。</li></ul></article>
+  </div>
+ </section>
+ <section class="slide" data-title="核心玩法闭环" aria-labelledby="s3" hidden>
+  <header class="banner"><svg class="pixel" aria-hidden="true"><use href="#rod"/></svg><h2 id="s3" tabindex="-1">核心玩法闭环</h2></header>
+  <ol class="layout flow">
+   <li class="tile"><svg class="pixel" aria-hidden="true"><use href="#rod"/></svg><h3>蓄力抛竿</h3><p>掌握力度，看到咬钩立即收杆。</p></li>
+   <li class="tile"><svg class="pixel" aria-hidden="true"><use href="#bolt"/></svg><h3>甜区拉线搏斗</h3><p>控线打甜区，高张力时松手卸力。</p></li>
+   <li class="tile"><svg class="pixel" aria-hidden="true"><use href="#fish"/></svg><h3>鱼卡与收集</h3><p>收录图鉴，或放进水族箱持续产金。</p></li>
+   <li class="tile"><svg class="pixel" aria-hidden="true"><use href="#chest"/></svg><h3>经济与强化</h3><p>兑换鱼卡、强化装备，准备下一竿。</p></li>
+  </ol>
+  <p class="takeaway">每次钓获都有去处，也能为下一次下竿积累资源。</p>
+ </section>
+ <section class="slide" data-title="探索与目标引导体系" aria-labelledby="s4" hidden>
+  <header class="banner"><svg class="pixel" aria-hidden="true"><use href="#stamp"/></svg><h2 id="s4" tabindex="-1">探索与目标引导体系 <small>2.7–2.8</small></h2></header>
+  <div class="layout three">
+   <article class="tile"><svg class="pixel" aria-hidden="true"><use href="#stamp"/></svg><h3>五大季节水域</h3><p>15 枚霸主印章串起水域解锁。今日渔务给出下一步建议。</p></article>
+   <article class="tile"><svg class="pixel" aria-hidden="true"><use href="#fish"/></svg><h3>最多追踪 3 个目标</h3><p>状态灯区分可尝试与缺失条件。点胶囊直达相关操作。</p></article>
+   <article class="tile"><svg class="pixel" aria-hidden="true"><use href="#bolt"/></svg><h3>基于记录的失败复盘</h3><p><code>fightStats</code> 在内存记录狂暴与甜区外收线时长，提示可能的压力来源。</p></article>
+  </div>
+ </section>
+ <section class="slide" data-title="特色玩法与资源盘活" aria-labelledby="s5" hidden>
+  <header class="banner"><svg class="pixel" aria-hidden="true"><use href="#chest"/></svg><h2 id="s5" tabindex="-1">特色玩法与资源盘活 <small>2.9</small></h2></header>
+  <div class="layout two">
+   <article class="tile"><h3>鱼王讨伐</h3><p>挑战 1–5★ 鱼王。开战前提示竿力和配装短板。</p></article>
+   <article class="tile"><h3>渔夫厨房 · 炼饵台</h3><p>用未锁 N/R 鱼卡与作物，炼制 3 款特制饵。</p></article>
+   <article class="tile"><h3>黄金渔汛连击槽</h3><p>手动完美刺鱼积满 8 格，开启 3 竿黄金渔汛。</p></article>
+   <article class="tile"><h3>港湾奇珍夜拍</h3><p>根据 NPC 的出价节奏判断是跟价、震慑还是离场。</p></article>
+  </div>
+ </section>
+ <section class="slide" data-title="技术架构与工程实践" aria-labelledby="s6" hidden>
+  <header class="banner"><svg class="pixel" aria-hidden="true"><use href="#screen"/></svg><h2 id="s6" tabindex="-1">技术架构与工程实践</h2></header>
+  <div class="layout three">
+   <article class="tile"><svg class="pixel" aria-hidden="true"><use href="#screen"/></svg><h3>Canvas 与单文件构建</h3><p>TypeScript + HTML5 Canvas。<code>node build.mjs</code> 生成独立 HTML 与 PWA 离线资源。</p></article>
+   <article class="tile"><svg class="pixel" aria-hidden="true"><use href="#chest"/></svg><h3>三槽位本地存档</h3><p><code>SAVE_VERSION = 2</code> 向后兼容，支持 JSON 导出和导入。</p></article>
+   <article class="tile pro"><svg class="pixel" aria-hidden="true"><use href="#stamp"/></svg><h3>238 条自动化测试</h3><p>覆盖核心逻辑、存档兼容与 Chrome 界面回归。</p></article>
+  </div>
+ </section>
+ <section class="slide" data-title="产品迭代与体验做减法" aria-labelledby="s7" hidden>
+  <header class="banner"><svg class="pixel" aria-hidden="true"><use href="#stamp"/></svg><h2 id="s7" tabindex="-1">产品迭代与体验做减法</h2></header>
+  <ol class="layout timeline">
+   <li class="tile"><b>2.5 后 · 经济</b><div><h3>修复市场套利</h3><p>校准拍品价格与掉落，堵住重复抽券的低价入口。</p></div></li>
+   <li class="tile"><b>2.8 · 目标</b><div><h3>取消独立战前体检</h3><p>用目标胶囊直达，将配装提示留在鱼王页。</p></div></li>
+   <li class="tile"><b>v1.0.0 · 上手</b><div><h3>真实动作推进教学</h3><p>四步交互教程，配合六个界面的可关闭首次贴士。</p></div></li>
+  </ol>
+ </section>
+ <section class="slide closing dark" data-title="总结、试玩与 Q&amp;A" aria-labelledby="s8" hidden>
+  <div class="closing-copy">
+   <p class="kicker">总结 · LIVE DEMO · Q&amp;A</p>
+   <h2 id="s8" tabindex="-1">从一次抛竿，到持续成长</h2>
+   <ul><li>手钓的操作反馈支撑长期收集。</li><li>目标提示给出下一步，行动由玩家选择。</li><li>可离线演示，兼容旧档，改动有自动化验证。</li></ul>
+   <div><a class="play" href="https://mortal-ass.github.io/pixel-angler/" target="_blank" rel="noopener">▶ 立即打开实机试玩</a><br>
+   <small>离线备用 <a class="fallback" href="./index.html" target="_blank" rel="noopener">./index.html</a></small></div>
+   <p class="thanks">感谢聆听 · 欢迎各位老师提问交流</p>
+  </div>
+  <figure class="qr">
+   <svg viewBox="0 0 37 37" width="156" height="156" shape-rendering="crispEdges" role="img" aria-label="扫码打开在线试玩"><rect width="37" height="37" fill="#f4e7c5"/><path fill="#161f26" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM20 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM26 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM17 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM27 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM32 15h1v1h-1zM5 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM6 19h1v1h-1zM11 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM4 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM30 22h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM27 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM31 32h1v1h-1z"/></svg>
+   <figcaption>微信 / 浏览器扫码即玩</figcaption>
+  </figure>
+ </section>
+ <nav class="controls" aria-label="放映控制">
+  <span class="current" id="current" aria-live="polite"></span>
+  <div class="navigation"><button type="button" id="prev">上一页</button><span id="counter"></span><button type="button" id="next">下一页</button><span class="progress" aria-label="跳至指定页"></span></div>
+  <div class="tools"><small aria-hidden="true">← → 翻页 · 1–8 跳页</small><button type="button" id="fullscreen">全屏 F</button></div>
+ </nav>
+</main>
+<script>
+'use strict';
+const slides=[...document.querySelectorAll('.slide')];
+const controls=document.querySelector('.controls');
+const progress=document.querySelector('.progress');
+const prev=document.querySelector('#prev'),next=document.querySelector('#next');
+const fullscreen=document.querySelector('#fullscreen');
+let position=-1,idleTimer;
+const pips=slides.map((slide,index)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='pip';
+  button.setAttribute('aria-label',`第 ${index+1} 页 · ${slide.dataset.title}`);
+  button.addEventListener('click',()=>show(index));
+  progress.append(button);
+  return button;
+});
+function show(index){
+  const target=Math.min(slides.length-1,Math.max(0,index));
+  if(target===position) return;
+  const focusInSlide=slides[position]?.contains(document.activeElement);
+  slides.forEach((slide,i)=>{
+    slide.hidden=i!==target;
+    slide.classList.toggle('entering',i===target);
+    if(i===target)pips[i].setAttribute('aria-current','step');
+    else pips[i].removeAttribute('aria-current');
+  });
+  position=target;
+  document.querySelector('#current').textContent=slides[target].dataset.title;
+  document.querySelector('#counter').textContent=`${target+1} / ${slides.length}`;
+  prev.disabled=target===0;
+  next.disabled=target===slides.length-1;
+  if(focusInSlide||document.activeElement===prev&&prev.disabled||document.activeElement===next&&next.disabled)
+    slides[target].querySelector('h1,h2').focus({preventScroll:true});
+  if(matchMedia('(max-width: 768px)').matches) window.scrollTo(0,0);
+}
+async function toggleFullscreen(){
+  try{
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    else fullscreen.textContent='浏览器不支持全屏';
+  }catch{
+    fullscreen.textContent='全屏不可用';
+  }
+}
+function wakeControls(){
+  controls.classList.remove('is-idle');
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>controls.classList.add('is-idle'),3000);
+}
+prev.addEventListener('click',()=>show(position-1));
+next.addEventListener('click',()=>show(position+1));
+fullscreen.addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',()=>{fullscreen.textContent=document.fullscreenElement?'退出全屏 F':'全屏 F';});
+document.addEventListener('pointermove',wakeControls,{passive:true});
+document.addEventListener('pointerdown',wakeControls,{passive:true});
+document.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.target.isContentEditable) return;
+  const key=event.key;
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(key)) show(position+1);
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(key)) show(position-1);
+  else if(key==='Home') show(0);
+  else if(key==='End') show(slides.length-1);
+  else if(/^[1-8]$/.test(key)) show(Number(key)-1);
+  else if(key.toLowerCase()==='f') {if(!event.repeat) toggleFullscreen();}
+  else return;
+  event.preventDefault();wakeControls();
+});
+show(0);wakeControls();
+</script>
+</body>
+</html>
