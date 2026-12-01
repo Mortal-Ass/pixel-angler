@@ -7,7 +7,7 @@
 <title>像素渔场：鱼卡物语 · 项目答辩</title>
 <style>
 :root{color-scheme:dark;--sea:#0d1318;--night:#161f26;--paper:#f4e7c5;--wood:#5c3a21;--ink:#2b1a0e;--gold:#f7d060;--cyan:#96e2ed;--red:#8b261d;--green:#2e6b3e;--edge:#425563;--white:#f9eace}
-*{box-sizing:border-box}
+*{box-sizing:border-box;border-radius:0}
 [hidden]{display:none!important}
 body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--sea);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
 button,a{font:inherit}
@@ -20,7 +20,7 @@ button:disabled{cursor:default}
 @keyframes arrive{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 .slide.dark{background:var(--night);border-color:var(--edge);color:var(--paper)}
 h1,h2,h3,p,figure,ol,ul,dl,dd{margin:0}
-h1,h2{font-size:clamp(24px,3.4cqw,42px);line-height:1.18;letter-spacing:-.025em}
+h1,h2{font-size:clamp(24px,3.4cqw,38px);line-height:1.18;letter-spacing:-.025em}
 h3,dt{font-size:clamp(14px,1.65cqw,22px);font-weight:800;line-height:1.27}
 .slide-heading{border-bottom:2px solid var(--wood);padding-bottom:1cqw}
 .eyebrow,.kicker{font:700 clamp(10px,1.2cqw,14px)/1.4 Consolas,"Microsoft YaHei",monospace;letter-spacing:.12em}
@@ -29,14 +29,10 @@ h3,dt{font-size:clamp(14px,1.65cqw,22px);font-weight:800;line-height:1.27}
 .chapters{flex:1;min-height:0;display:grid;align-items:center;gap:2.5cqw}
 .positioning{grid-template-columns:minmax(0,55fr) minmax(0,45fr)}
 .exploration{grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
-.features{grid-template-columns:1fr 1fr;gap:2.7cqw}
 .shot-frame{border:3px solid #3b2414;box-shadow:4px 4px 0 #11161f;background:#161f26;padding:4px}
 .shot-frame img{display:block;width:100%;height:auto;image-rendering:pixelated}
 .shot-caption{margin-top:.75cqw;color:#66452b;font:700 clamp(10px,1.05cqw,13px)/1.35 Consolas,"Microsoft YaHei",monospace}
 .collection-shot{width:min(100%,36cqw);justify-self:end}
-.dual-shot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:.8cqw;align-items:end;align-self:center}
-.dual-shot>.shot-caption{grid-column:1/-1}
-.dual-shot .shot-frame:first-child{margin-bottom:2.2cqw}
 .notes{display:grid;gap:1.65cqw}
 .notes>div{padding-left:1.05cqw;border-left:4px solid var(--green)}
 .notes>div:nth-child(even){border-color:#a67b2d}
@@ -46,11 +42,9 @@ h3,dt{font-size:clamp(14px,1.65cqw,22px);font-weight:800;line-height:1.27}
 .flow li{display:flex;align-items:center;gap:.9cqw;min-width:0}
 .flow li span{color:var(--green);font:700 clamp(10px,1.25cqw,16px) Consolas,monospace}
 .flow li:not(:last-child)::after{content:"→";color:var(--wood);padding-left:.6cqw}
-.takeaway{max-width:19em;font-size:clamp(22px,3.4cqw,44px);line-height:1.24;font-weight:850}
-.takeaway em{color:var(--green);font-style:normal}
 .metrics{margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:2cqw}
 .metrics div{display:grid;gap:.45cqw}
-.metrics dt{font:900 clamp(36px,5.3cqw,54px)/1 Consolas,monospace;color:var(--green)}
+.metrics dt{font:900 clamp(36px,5.3cqw,56px)/1 Consolas,monospace;color:var(--green)}
 .metrics div:nth-child(2) dt{color:#78601f}
 .metrics dd{font-weight:750}
 .pipeline{font-size:clamp(12px,1.48cqw,18px)}
@@ -113,6 +107,27 @@ h3,dt{font-size:clamp(14px,1.65cqw,22px);font-weight:800;line-height:1.27}
  .tools small{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.workshop-shot{width:min(100%,34cqw)}
+.mobile-proof{grid-template-columns:1fr 1fr}
+.mobile-shot{width:min(100%,15.4cqw);justify-self:center}
+.evidence{list-style:none;padding:0;flex:1;display:grid;align-content:center;gap:1.1cqw}
+.evidence li{display:grid;grid-template-columns:4em 1fr;gap:1em;padding:.8cqw 1.1cqw;border-left:4px solid var(--green);border-bottom:1px solid #9e8261}
+.evidence li:nth-child(2){margin-left:5cqw}
+.evidence li:nth-child(3){margin-left:10cqw}
+.evidence b{color:var(--green)}
+.evidence code{overflow-wrap:anywhere}
+.speaker-notes{position:absolute;z-index:3;left:2cqw;right:2cqw;bottom:4.8cqw;padding:.75cqw 1cqw;background:rgba(22,31,38,.95);color:#f4e7c5;border:2px solid var(--edge);box-shadow:3px 3px 0 #11161f;font-size:clamp(12px,1.22cqw,17px);line-height:1.5;pointer-events:none}
+.speaker-notes strong{color:var(--gold)}
+@media(max-width:950px){.tools small{display:none}}
+@media(max-width:768px){
+ .workshop-shot{width:100%}
+ .mobile-proof{grid-template-columns:1fr}
+ .mobile-shot{width:min(100%,245px)}
+ .evidence li:nth-child(n){margin-left:0;padding:7px 9px}
+ .progress{gap:.25em}
+ .speaker-notes{position:fixed;left:8px;right:8px;bottom:72px;padding:8px 10px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -125,7 +140,7 @@ h3,dt{font-size:clamp(14px,1.65cqw,22px);font-weight:800;line-height:1.27}
   <div class="cover-copy">
    <p class="kicker">项目答辩 · PIXEL ANGLER</p>
    <h1 id="s1" tabindex="-1">像素渔场：鱼卡物语</h1>
-   <p>Pixel Angler: Card Chronicles<br>纯 Web 像素收集钓鱼游戏（v1.0.0）</p>
+   <p>零外部依赖 · 可离线运行<br>兼具手钓操作爽感与长线收集深度的纯 Web 像素钓鱼 RPG（v1.0.0）</p>
    <div class="byline">
     <span><strong>汇报人</strong> <span contenteditable="plaintext-only" aria-label="汇报人">填写姓名</span></span>
     <span><strong>日期</strong> <span contenteditable="plaintext-only" aria-label="汇报日期">填写日期</span></span>
@@ -141,81 +156,50 @@ h3,dt{font-size:clamp(14px,1.65cqw,22px);font-weight:800;line-height:1.27}
    <use href="#fish" x="16" y="37" width="62" height="62"/>
   </svg>
  </section>
- <section class="slide" data-title="项目定位" aria-labelledby="s2" hidden>
-  <header class="slide-heading"><p class="eyebrow">02 · 定位与痛点</p><h2 id="s2" tabindex="-1">网页能即开即玩，钓鱼也要有手感</h2></header>
-  <div class="chapters positioning">
-   <figure><div class="shot-frame"><img src="assets/presentation/shot-stage.png" width="1169" height="609" alt="月圆鱼潮下的珊瑚浅滩，栈桥渔夫、目标胶囊和黄金渔汛条"></div><figcaption class="shot-caption">实机 · 月圆鱼潮下的珊瑚浅滩</figcaption></figure>
-   <dl class="notes">
-    <div><dt>打开浏览器就能玩</dt><dd>游戏单文件可离线打开，运行时零外部依赖。</dd></div>
-    <div><dt>保留手钓的操作选择</dt><dd>玩家自己掌握蓄力、刺鱼时机与泄力节奏。</dd></div>
-    <div><dt>让每张鱼卡有去处</dt><dd>补图鉴、养在水族箱，或投入炼饵和装备成长。</dd></div>
-   </dl>
-  </div>
+ <section class="slide" data-title="选题与破局" aria-labelledby="s2" hidden>
+  <header class="slide-heading"><p class="eyebrow">02 · 破局定位</p><h2 id="s2" tabindex="-1">告别“点一下等收菜”：让纯 Web 也能承载完整 RPG 手感与经济</h2></header>
+  <div class="chapters"><table class="comparison"><thead><tr><th scope="col">传统 H5 小游戏常见痛点</th><th scope="col">本项目的设计回应</th></tr></thead><tbody><tr><td><strong>操作停在重复点击</strong>点击之后主要靠等待结算。</td><td><strong>蓄力、刺鱼与控线</strong>每竿都需要判断时机和张力。</td></tr><tr><td><strong>养成变成单向堆数值</strong>资源与后续选择脱节。</td><td><strong>72 种生态鱼卡连接系统</strong>图鉴、经营、炼饵与强化共享渔获。</td></tr><tr><td><strong>后端与资源链增加门槛</strong>网络断开会影响试玩和交付。</td><td><strong>单文件零依赖</strong>浏览器直接打开，离线也能玩。</td></tr></tbody></table></div>
  </section>
- <section class="slide" data-title="核心玩法闭环" aria-labelledby="s3" hidden>
-  <header class="slide-heading"><p class="eyebrow">03 · 核心循环</p><h2 id="s3" tabindex="-1">一竿鱼，怎么变成下一竿的准备</h2></header>
-  <div class="runway">
-   <ol class="flow" aria-label="垂钓成长的四个环节">
-    <li><span>01</span>蓄力抛竿</li><li><span>02</span>甜区控线</li><li><span>03</span>鱼卡／水族箱</li><li><span>04</span>炼饵／强化</li>
-   </ol>
-   <p class="takeaway">鱼卡让一次钓获，转化为<em>下一竿能用上的资源</em>。</p>
-  </div>
+ <section class="slide" data-title="核心操作手感" aria-labelledby="s3" hidden>
+  <header class="slide-heading"><p class="eyebrow">03 · 核心操作</p><h2 id="s3" tabindex="-1">不靠数值碾压：蓄力、咬钩窗口与甜区卸力的三角博弈</h2></header>
+  <div class="chapters positioning"><figure class=""><div class="shot-frame"><img src="./assets/presentation/shot-stage.png" width="1169" height="609" alt="月圆鱼潮下的桌面主舞台"></div><figcaption class="shot-caption">实机 · 珊瑚浅滩的夜钓画面</figcaption></figure><dl class="notes"><div><dt>蓄力有记忆，起钩有反馈</dt><dd>解锁后可复用蓄力，抓住咬钩窗口触发完美刺鱼。</dd></div><div><dt>甜区打输出，红线前卸力</dt><dd>按住收线压鱼体力，张力快满时松手。</dd></div><div><dt>手钓与托管各有用途</dt><dd>8 格黄金渔汛只奖励手动完美刺鱼，自动卷线负责重复劳动。</dd></div></dl></div>
  </section>
- <section class="slide" data-title="探索与目标引导" aria-labelledby="s4" hidden>
-  <header class="slide-heading"><p class="eyebrow">04 · 探索与引导 / 2.7–2.8</p><h2 id="s4" tabindex="-1">看得见下一步，也知道为什么会翻车</h2></header>
-  <div class="chapters exploration">
-   <dl class="notes">
-    <div><dt>15 枚印章串起五大水域</dt><dd>今日渔务给出探索建议，各水域按印章进度开放。</dd></div>
-    <div><dt>同时追踪最多 3 个目标</dt><dd>状态灯提示当前条件，点击胶囊可跳到相关操作。</dd></div>
-    <div><dt>失败复盘来自战斗记录</dt><dd><code>fightStats</code> 记录狂暴与甜区外收线时长，提示可能的压力来源。</dd></div>
-   </dl>
-   <figure class="collection-shot"><div class="shot-frame"><img src="assets/presentation/shot-license.png" width="780" height="722" alt="实机鱼卡图鉴，包含收集进度、品质与季节鱼卡列表"></div><figcaption class="shot-caption">实机 · 图鉴收集进度与鱼种分布</figcaption></figure>
-  </div>
+ <section class="slide" data-title="世界观与多目标" aria-labelledby="s4" hidden>
+  <header class="slide-heading"><p class="eyebrow">04 · 探索与引导</p><h2 id="s4" tabindex="-1">72 种鱼、5 大季节水域与看得见的探索目标</h2></header>
+  <div class="chapters exploration"><dl class="notes"><div><dt>15 枚霸主印章</dt><dd>每片水域 3 枚印章，逐步打开新的鱼池。</dd></div><div><dt>最多追踪 3 个目标</dt><dd>红／琥珀／绿灯显示条件，适用时直达换饵或切水域。</dd></div><div><dt>今日渔务推荐下一步</dt><dd>按当前条件给出行动、进度和解锁结果。</dd></div></dl><figure class="collection-shot"><div class="shot-frame"><img src="./assets/presentation/shot-license.png" width="780" height="722" alt="图鉴收集进度、里程碑和鱼卡"></div><figcaption class="shot-caption">实机 · 图鉴进度与里程碑</figcaption></figure></div>
  </section>
- <section class="slide" data-title="玩法特色与手机适配" aria-labelledby="s5" hidden>
-  <header class="slide-heading"><p class="eyebrow">05 · 资源利用与双端体验 / 2.9</p><h2 id="s5" tabindex="-1">把多余资源用回下一轮玩法</h2></header>
-  <div class="chapters features">
-   <figure class="dual-shot">
-    <div class="shot-frame"><img src="assets/presentation/shot-kitchen.png" width="780" height="722" alt="桌面实机渔夫厨房，炼饵台显示三种特制饵、材料和产出"></div>
-    <div class="shot-frame"><img src="assets/presentation/shot-mobile.png" width="390" height="844" alt="390乘844手机实机，人物、钓点和紧凑操控坞"></div>
-    <figcaption class="shot-caption">实机 · 桌面厨房与 390px 手机主舞台</figcaption>
-   </figure>
-   <dl class="notes">
-    <div><dt>炼饵台</dt><dd>未锁 N/R 鱼卡搭配菜园作物，炼制 3 款特制饵。</dd></div>
-    <div><dt>黄金渔汛</dt><dd>手动完美刺鱼积满 8 格，开启 3 竿黄金渔汛。</dd></div>
-    <div><dt>港湾夜拍</dt><dd>观察 NPC 的竞价节奏，再选择跟价、震慑或离场。</dd></div>
-   </dl>
-  </div>
+ <section class="slide" data-title="中后期经济" aria-labelledby="s5" hidden>
+  <header class="slide-heading"><p class="eyebrow">05 · 经济与资源</p><h2 id="s5" tabindex="-1">拒绝资源溢出：用炼饵台与水族箱打通鱼卡双出口</h2></header>
+  <div class="chapters positioning"><figure class="workshop-shot"><div class="shot-frame"><img src="./assets/presentation/shot-kitchen.png" width="780" height="722" alt="渔夫厨房三种特制饵配方"></div><figcaption class="shot-caption">实机 · 炼饵台三种配方</figcaption></figure><dl class="notes"><div><dt>未锁 N/R 鱼卡 + 作物 → 炼饵</dt><dd>渔夫厨房炼出 3 款功能特制饵。</dd></div><div><dt>高品相／皇冠鱼卡 → 水族箱</dt><dd>珍贵个体可留在缸里持续产金。</dd></div><div><dt>稀有拍品 → 港湾夜拍</dt><dd>看 NPC 性格跟价、震慑争取折扣，或直接离场。</dd></div></dl></div>
  </section>
- <section class="slide" data-title="技术架构与工程实践" aria-labelledby="s6" hidden>
-  <header class="slide-heading"><p class="eyebrow">06 · 工程与验证</p><h2 id="s6" tabindex="-1">单文件交付，保留旧存档</h2></header>
-  <div class="runway">
-   <dl class="metrics">
-    <div><dt>0</dt><dd>运行时外部依赖</dd></div><div><dt>3</dt><dd>兼容 v2 的存档槽位</dd></div><div><dt>238</dt><dd>自动化测试全过</dd></div>
-   </dl>
-   <ol class="flow pipeline" aria-label="构建与部署流程">
-    <li>TypeScript + Canvas</li><li><code>node build.mjs</code></li><li>单文件 HTML + PWA</li><li>GitHub Pages</li>
-   </ol>
-  </div>
+ <section class="slide" data-title="挑战与真实复盘" aria-labelledby="s6" hidden>
+  <header class="slide-heading"><p class="eyebrow">06 · 挑战与复盘</p><h2 id="s6" tabindex="-1">让玩家输得明白：技能有克制，复盘有证据</h2></header>
+  <ol class="evidence">
+ <li><b>战前</b><div><h3>一行准备提示</h3><p>1–5★ 鱼王显示竿力负载，提醒感电、坚壳或冰冻的配装短板。</p></div></li>
+ <li><b>战中</b><div><h3>只记录实际发生的操作</h3><p><code>fightStats</code> 记录 <code>totalFightMs</code>、<code>rushPullMs</code>、<code>outOfSweetMs</code> 与触发技能。</p></div></li>
+ <li><b>战后</b><div><h3>按证据强弱给出建议</h3><p>P1 竿力短板 → P2 技能与克制 → P3 备战冲突 → P4 操作记录或证据不足。概率不用于解释战斗失败。</p></div></li>
+ </ol>
  </section>
  <section class="slide" data-title="迭代做减法" aria-labelledby="s7" hidden>
-  <header class="slide-heading"><p class="eyebrow">07 · 迭代取舍 / 2.5 → v1.0.0</p><h2 id="s7" tabindex="-1">把流程做短，把提示留在操作现场</h2></header>
-  <div class="chapters">
-   <table class="comparison">
-    <thead><tr><th scope="col">原有痛点</th><th scope="col">调整方案</th></tr></thead>
-    <tbody>
-     <tr><td><strong>市场存在套利</strong>低价拍品可重复开出抽竿券。</td><td><strong>调整拍品价格与掉落</strong>按品类拆分掉落，抬高高价值拍品起价。</td></tr>
-     <tr><td><strong>战前体检重复一跳</strong>环境信息已在图鉴与钓点页。</td><td><strong>目标胶囊直接跳转</strong>配装短板只在鱼王页提醒。</td></tr>
-     <tr><td><strong>首鱼后缺少下一步</strong>单靠文字难以确认玩家做到了哪一步。</td><td><strong>4 步动作推进教学</strong>用真实操作推进，配合六个界面的首次贴士。</td></tr>
-    </tbody>
-   </table>
-  </div>
+  <header class="slide-heading"><p class="eyebrow">07 · 迭代取舍 / 2.5 → v1.0.0</p><h2 id="s7" tabindex="-1">不堆砌系统：三次关键设计取舍</h2></header>
+  <div class="chapters"><table class="comparison"><thead><tr><th scope="col">发现的问题</th><th scope="col">采取的做法</th></tr></thead><tbody><tr><td><strong>低价拍品可反复刷券</strong>祈愿进度被套利替代。</td><td><strong>修补价格和掉落</strong>按品类去重、上调起拍成本，守住成长价值。</td></tr><tr><td><strong>独立战前体检重复展示</strong>环境条件已经在图鉴与钓点页。</td><td><strong>删弹窗，保留胶囊直达</strong>目标一键操作，配装短板回到鱼王页。</td></tr><tr><td><strong>过强掉率会压缩收集寿命</strong>短期爆发会侵蚀长期目标。</td><td><strong>让奖励集中在节奏和收益</strong>提速、免体力、收益回馈，稀有与异色权重仅 +15%。</td></tr></tbody></table></div>
  </section>
- <section class="slide closing dark" data-title="总结、试玩与 Q&amp;A" aria-labelledby="s8" hidden>
+ <section class="slide" data-title="新手与全端适配" aria-labelledby="s8" hidden>
+  <header class="slide-heading"><p class="eyebrow">08 · 上手与双端适配</p><h2 id="s8" tabindex="-1">不按头看字：4 步动作引导与移动端空间重构</h2></header>
+  <div class="chapters mobile-proof"><dl class="notes"><div><dt>开局由真实动作推进</dt><dd>抛竿、起鱼、开背包、看渔务。已有进度的旧档免打扰。</dd></div><div><dt>六个界面各留一条首次贴士</dt><dd>提示就在面板顶部，可关闭并随槽位保存。</dd></div><div><dt>把底部空间还给水面</dt><dd>压缩鱼饵、便当和渔汛条，搏斗时保留三枚触控键。</dd></div></dl><figure class="mobile-shot"><div class="shot-frame"><img src="./assets/presentation/shot-mobile.png" width="390" height="844" alt="390×844 手机主舞台实机"></div><figcaption class="shot-caption">实机 · 390 × 844</figcaption></figure></div>
+ </section>
+ <section class="slide" data-title="技术架构与工程质量" aria-labelledby="s9" hidden>
+  <header class="slide-heading"><p class="eyebrow">09 · 工程与验证</p><h2 id="s9" tabindex="-1">工程级交付：单文件零依赖，逻辑与存档可回归</h2></header>
+  <div class="runway">
+  <dl class="metrics"><div><dt>0</dt><dd>运行时外部依赖</dd></div><div><dt>3</dt><dd>槽位，兼容 <code>SAVE_VERSION = 2</code></dd></div><div><dt>238</dt><dd>自动化测试全量通过</dd></div></dl>
+  <ol class="flow pipeline" aria-label="构建与部署流程"><li>TypeScript + Canvas</li><li><code>node build.mjs</code></li><li>单文件 <code>dist/index.html</code> + PWA</li><li>GitHub Actions<br>Pages 自动发布</li></ol>
+ </div>
+ </section>
+ <section class="slide closing dark" data-title="总结、试玩与 Q&amp;A" aria-labelledby="s10" hidden>
   <div class="closing-copy">
    <p class="kicker">总结 · LIVE DEMO · Q&amp;A</p>
-   <h2 id="s8" tabindex="-1">从一次抛竿，到持续成长</h2>
-   <ul><li>手钓的操作反馈支撑长期收集。</li><li>目标提示给出下一步，行动由玩家选择。</li><li>可离线演示，兼容旧档，改动有自动化验证。</li></ul>
+   <h2 id="s10" tabindex="-1">从一次抛竿，到持续成长</h2>
+   <ul><li>让每一次起鱼都有手感，每一张鱼卡都有用途。</li><li>让玩家看得懂下一步，也能自己决定怎么走。</li><li>让作品能现场试玩、离线交付，也经得起回归验证。</li></ul>
    <div><a class="play" href="https://mortal-ass.github.io/pixel-angler/" target="_blank" rel="noopener">▶ 立即打开实机试玩</a><br>
    <small>离线备用 <a class="fallback" href="./index.html" target="_blank" rel="noopener">./index.html</a></small></div>
    <p class="thanks">感谢聆听 · 欢迎各位老师提问交流</p>
@@ -225,14 +209,29 @@ h3,dt{font-size:clamp(14px,1.65cqw,22px);font-weight:800;line-height:1.27}
    <figcaption>微信 / 浏览器扫码即玩</figcaption>
   </figure>
  </section>
+ <aside class="speaker-notes" id="speaker-notes" aria-label="演讲讲稿" hidden><strong id="notes-title"></strong><p id="notes-copy"></p></aside>
  <nav class="controls" aria-label="放映控制">
   <span class="current" id="current" aria-live="polite"></span>
   <div class="navigation"><button type="button" id="prev">上一页</button><span id="counter"></span><button type="button" id="next">下一页</button><span class="progress" aria-label="跳至指定页"></span></div>
-  <div class="tools"><small aria-hidden="true">← → 翻页 · 1–8 跳页</small><button type="button" id="fullscreen">全屏 F</button></div>
+  <div class="tools"><small aria-hidden="true">← → 翻页 · 1–9 / 0 跳页</small><button type="button" id="notes-toggle" aria-expanded="false" aria-controls="speaker-notes">讲稿 N</button><button type="button" id="fullscreen">全屏 F</button></div>
  </nav>
 </main>
 <script>
 'use strict';
+const speakerCopy=[
+  "我想验证一个问题：网页游戏能不能同时做到随点随玩，又有值得练习的手感？接下来我会从一竿鱼如何变成成长资源讲起，最后直接打开游戏给大家看。",
+  "轻量网页游戏常解决了怎么进来玩，却容易忽略玩完这一局为什么还要回来。我的做法是把手钓判断留给玩家，让鱼卡贯穿收集、经营和装备，并把交付压缩成浏览器可直接打开的单文件。",
+  "这里看到的是实际钓点。玩家先选蓄力，再抓住咬钩窗口，进入搏斗后要在收益较高的甜区和安全张力之间切换；托管可以省重复操作，但手动完美刺鱼有自己的三竿奖励。",
+  "玩家并不需要记住全部鱼的出现条件：先看通行证，再决定追哪条鱼，条件变化可以从状态灯看出来。如果今天不想查攻略，今日渔务会拿现有进度给一个下一步建议。",
+  "我把两类鱼做了不同出口：库存里较多的低阶鱼跟作物换特制饵，高品相鱼则放进水族箱产生长期收益。夜拍是另一种资金选择，出价之前要先判断对手会跟还是退。",
+  "鱼王页把最值得注意的配装差距放在开打前。失败后优先看实际出现的竿力或技能证据，再用备战与操作记录解释可能的原因；看不出来时就明确证据不足。",
+  "这三次改动的共通点是减少不必要的最优解：别逼玩家刷套利，别逼人多开一个重复弹窗，也别让短期爆发替代长期收集。保留下来的奖励，更直接对应玩家付出的操作。",
+  "我们用实际动作确认新玩家已经完成一步，而已有进度的旧档可以直接玩。手机上最重要的也是动作本身，因此把操控坞压薄，把更多高度留给水面。",
+  "游戏运行不请求外部依赖，存档可分槽、可导出，也保留 v2 兼容。构建打包页面和离线资源，逻辑、存档和 Chrome 界面都跑回归，既可以现场联网演示，也能用本地构建兜底。",
+  "最后总结三点：钓鱼需要判断，鱼卡能推动下一轮成长，交付可以脱离网络。接下来我打开实机展示一竿鱼的完整过程，也欢迎老师边看边提问。"
+];
+const notes=document.querySelector('#speaker-notes');
+const notesToggle=document.querySelector('#notes-toggle');
 const slides=[...document.querySelectorAll('.slide')];
 const controls=document.querySelector('.controls');
 const progress=document.querySelector('.progress');
@@ -258,6 +257,8 @@ function show(index){
     else pips[i].removeAttribute('aria-current');
   });
   position=target;
+  document.querySelector('#notes-title').textContent=`讲稿 · ${target+1} / ${slides.length}`;
+  document.querySelector('#notes-copy').textContent=speakerCopy[target];
   document.querySelector('#current').textContent=slides[target].dataset.title;
   document.querySelector('#counter').textContent=`${target+1} / ${slides.length}`;
   prev.disabled=target===0;
@@ -283,6 +284,11 @@ function wakeControls(){
 prev.addEventListener('click',()=>show(position-1));
 next.addEventListener('click',()=>show(position+1));
 fullscreen.addEventListener('click',toggleFullscreen);
+function toggleNotes(){
+  notes.hidden=!notes.hidden;
+  notesToggle.setAttribute('aria-expanded',String(!notes.hidden));
+}
+notesToggle.addEventListener('click',toggleNotes);
 document.addEventListener('fullscreenchange',()=>{fullscreen.textContent=document.fullscreenElement?'退出全屏 F':'全屏 F';});
 document.addEventListener('pointermove',wakeControls,{passive:true});
 document.addEventListener('pointerdown',wakeControls,{passive:true});
@@ -293,7 +299,8 @@ document.addEventListener('keydown',event=>{
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(key)) show(position-1);
   else if(key==='Home') show(0);
   else if(key==='End') show(slides.length-1);
-  else if(/^[1-8]$/.test(key)) show(Number(key)-1);
+  else if(/^[0-9]$/.test(key)) show(key==='0'?9:Number(key)-1);
+  else if(key.toLowerCase()==='n'){if(!event.repeat) toggleNotes();}
   else if(key.toLowerCase()==='f') {if(!event.repeat) toggleFullscreen();}
   else return;
   event.preventDefault();wakeControls();
