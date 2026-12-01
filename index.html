@@ -990,6 +990,10 @@ select{appearance:none;background:#fff6df url("data:image/svg+xml,%3Csvg xmlns='
 .raid-stars{position:absolute;top:5px;left:5px;z-index:1}
 .raid-summary{display:grid;gap:5px;align-content:center;min-width:0}
 .raid-summary h3{margin:0;font-size:clamp(21px,5vw,28px)}
+.raid-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.raid-title h3{min-width:0}
+.raid-title .pixel-button{height:26px;min-height:26px;padding:0 10px;font-size:11px;font-weight:700;background:#e6d2a2;color:#3b2414;border:1.5px solid #d8b26a;border-radius:0;box-shadow:none;white-space:nowrap;flex-shrink:0}
+.raid-title .pixel-button[aria-pressed=true]{background:#dcecd5;border-color:#2e6b3e;color:#245c32}
 .raid-attempts,.raid-hp-count{justify-self:end}
 .raid-hp-count{font:800 13px Consolas,monospace}
 .raid-hp{position:relative;height:16px;border:2px solid #b188bc;background:#151321}
@@ -1000,15 +1004,21 @@ select{appearance:none;background:#fff6df url("data:image/svg+xml,%3Csvg xmlns='
 .raid-hp>span{position:absolute;left:60%;top:0;bottom:0;width:2px;background:#ffe0a0;pointer-events:none}
 .raid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .raid-grid section{display:flex;flex-direction:column;gap:6px;min-width:0;padding:9px;background:#eadab4;border:1px solid #b49a72}
-.raid-grid h3,.raid-grid p,.raid-actions p{margin:0}
-.raid-grid p,.raid-grid small,.raid-actions p{font-size:12px}
+.raid-grid h3,.raid-grid p{margin:0}
+.raid-grid p,.raid-grid small{font-size:12px}
 .raid-tags{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .raid-tags>span{padding:3px 5px;border:1px solid #a287b9;background:#e2d4eb;color:#4e3665;font-size:12px;font-weight:700}
 .raid-grid .raid-prizes .raid-tags>span,.raid-legend-note{border:1px solid #b39051;background:#f3dfa5;color:#65431d}
 .raid-legend-note{margin-top:auto!important;padding:5px;font-weight:800}
-.raid-actions{display:grid;justify-items:center;justify-content:center;gap:6px;text-align:center}
-.raid-actions .pixel-button{min-height:44px;padding:7px 17px;background:#f4bf7d;color:#3e2b1d;border:2px solid #8b5c2e;box-shadow:inset 0 2px #ffe2af,0 3px #80532c;font-weight:900}
-.raid-actions .pixel-button:disabled{background:#c5b79e;color:#514839;border-color:#887a66;box-shadow:none}
+.raid-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:2px dashed #c9b286}
+.raid-footer-status{min-width:0;text-align:left}
+.raid-footer-status p{margin:4px 0 0;font-size:11px;color:#6b533b}
+.raid-footer>.pixel-button{min-height:40px;padding:0 18px;flex-shrink:0;background:#f4bf7d;color:#3e2b1d;border:2px solid #8b5c2e;box-shadow:inset 0 2px #ffe2af,0 3px #80532c;font-weight:900}
+.raid-footer>.pixel-button:disabled{background:#c5b79e;color:#514839;border-color:#887a66;box-shadow:none}
+@media(max-width:560px){
+  .raid-footer{flex-direction:column;align-items:stretch;gap:8px}
+  .raid-footer>.pixel-button{width:100%}
+}
 @media(max-width:560px){.raid-hero,.raid-grid{grid-template-columns:1fr}.raid-hero .raid-art{min-height:105px}}
 
 .cabin-rest-grid .cabin-card,.bait-store .bait-card,.garden-seed{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
@@ -2190,12 +2200,14 @@ canvas,.fish-card img,.rod-badge img,.pet-art,.fishing-hud svg{
 .market-sell-grid .market-sell-actions{display:grid;margin-top:auto}
 .sale-trend-badge{display:inline-block;padding:1px 4px;background:#8b261d;color:#f4e7c5;border:1px solid #3b2414;font-size:10px;font-weight:700;white-space:nowrap}
 
-.fight .raid-fight-foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
-.raid-fight-foot #raid-pet{grid-column:1}
-.raid-fight-foot #boss-time{grid-column:2;text-align:center;color:#e6d2a2;font-size:12px}
-.raid-fight-foot #combo-status{grid-column:2;grid-row:2;justify-self:center}
-.fight .raid-fight-foot [data-act=retreat]{grid-column:3;position:static;margin:0}
-.fight .raid-fight-foot button{height:34px;min-height:34px;padding:0 8px;white-space:nowrap;border-radius:0}
+.fight .raid-fight-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+.boss-timer{flex-shrink:0;padding:2px 7px;background:#26343e;border:1.5px solid #d8b26a;color:#f7d060;font-size:12px;font-weight:800;white-space:nowrap;border-radius:0}
+.boss-timer.is-urgent{background:#732016;border-color:#ff6b57;color:#fff7e6}
+.fight:has(.boss-timer) .fight-top>strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.raid-pet-actions{display:flex;justify-content:flex-start;margin-top:4px}
+.raid-fight-foot #boss-fight-status{color:#e6d2a2;font-size:12px}
+.fight .raid-fight-foot [data-act=retreat]{position:static;margin:0;flex-shrink:0}
+.fight .raid-fight-foot button,.fight .raid-pet-actions button{height:34px;min-height:34px;padding:0 8px;white-space:nowrap;border-radius:0}
 .fight #raid-pet:not(:disabled){background:#f7d060;color:#2b1a0e}
 .fight #raid-pet:disabled{background:#2c3944;color:#9bb0bf;opacity:1}
 .heat-cold-low{--heat-color:#bd3329}
@@ -2206,11 +2218,6 @@ canvas,.fish-card img,.rod-badge img,.pet-art,.fishing-hud svg{
 .sale-meter[class*=heat-] progress::-webkit-progress-value{background:var(--heat-color)}
 .sale-meter[class*=heat-] progress::-moz-progress-bar{background:var(--heat-color)}
 @media(max-width:560px){
-  .fight .raid-fight-foot{grid-template-columns:minmax(0,1fr) auto}
-  .raid-fight-foot #raid-pet{grid-row:1;justify-self:start}
-  .fight .raid-fight-foot [data-act=retreat]{grid-column:2;grid-row:1;justify-self:end}
-  .raid-fight-foot #boss-time{grid-column:1/-1;grid-row:2}
-  .raid-fight-foot #combo-status{grid-column:1/-1;grid-row:3}
   .fight:has(.raid-fight-foot) .fight-top{padding-right:0}
 }
 
@@ -2370,8 +2377,9 @@ canvas,.fish-card img,.rod-badge img,.pet-art,.fishing-hud svg{
 .target-dot.is-ready{background:#2e6b3e}.target-dot.is-prepare{background:#c78b1e}.target-dot.is-blocked{background:#b84a39}
 .raid-prep-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;font-size:12px;font-weight:700}
 .raid-prep-line.is-ready{color:#245c32}
-.raid-prep-line.is-short{color:#8b261d}
-.raid-prep-line .pixel-button{min-height:24px;padding:0 7px;background:#e6d2a2;color:#3b2414;border:1.5px solid #7d5233;box-shadow:none;border-radius:0;white-space:nowrap}
+.raid-prep-line.is-short{display:inline-flex;gap:10px;padding:5px 10px;background:#fdf0b8;border:1.5px solid #c78b1e;color:#732016;border-radius:0;text-align:left}
+.raid-prep-line.is-short span{min-width:0;overflow-wrap:anywhere}
+.raid-prep-line .pixel-button{min-height:24px;padding:0 8px;flex-shrink:0;background:#e6d2a2;color:#3b2414;border:1.5px solid #7d5233;box-shadow:none;border-radius:0;white-space:nowrap}
 .fail-diagnosis p{margin:0}
 .spot-preview .spot-pin-btn{height:22px;padding:0 7px;font-size:11px;font-weight:700;border:1.5px solid #7d5233;background:#e6d2a2;color:#3b2414;box-shadow:none;border-radius:0;white-space:nowrap;flex-shrink:0;cursor:pointer}
 .spot-preview .spot-pin-btn.is-pinned{background:#dcecd5;border-color:#2e6b3e;color:#245c32}
@@ -9181,9 +9189,10 @@ function renderDuties(){
       ${rows.filter(([,count])=>count>0).map(([id,,label])=>`<button type="button" data-act="duty-go" data-id="${id}">${label}<span>前往 ›</span></button>`).join('')}</div>`:''}`;
   renderTutorialCoach();
 }
-function pinTargetButton(kind              ,id       ,compact=false){
+function pinTargetButton(kind              ,id       ,compact               =false){
   const key=pinnedTargetKey({kind,id});
   const pinned=state.pinnedTargets.some(target=>pinnedTargetKey(target)===key);
+  if(compact==='raid') return button('pin-target',pinned?'★ 追踪中':'+ 设为目标',key,`aria-pressed="${pinned}"`);
   if(compact) return `<button type="button" class="spot-pin-btn${pinned?' is-pinned':''}" data-act="pin-target" data-id="${key}" aria-pressed="${pinned}">${pinned?'★ 追踪中':'+ 追踪'}</button>`;
   return button('pin-target',pinned?'取消目标':'设为目标',key,`aria-pressed="${pinned}"`);
 }
@@ -9372,7 +9381,7 @@ function renderFishing(announceUnlock=true) {
     $('stage').classList.remove('line-danger','critical-hit');
   }
   if(phase==='fight'){
-    $('fight').innerHTML=`<div class="fight-top"><strong>${fight.fish.name}${fight.card?` · ${fight.card.rarity} / ${fight.card.grade}`:''}</strong><span id="rage"></span><span id="mobile-fight-cue"></span></div>
+    $('fight').innerHTML=`<div class="fight-top"><strong>${fight.fish.name}${fight.card?` · ${fight.card.rarity} / ${fight.card.grade}`:''}</strong>${fight.boss?'<span id="boss-timer" class="boss-timer" aria-label="剩余时间"></span>':''}<span id="rage"></span><span id="mobile-fight-cue"></span></div>
       <div class="skill-banner" id="phase-two" role="status" hidden>二阶段·深渊狂暴</div><div class="skill-banner" id="skill-banner" role="status" hidden></div>
       <div id="tension-readout"><div class="fight-line combo-line"><span id="combo-sparks" aria-hidden="true"></span><span>鱼线张力</span><div class="meter tension"><i id="tension-fill"></i><span class="sweet-band" style="left:${fight.build.sweetMin/fight.build.tensionMax*100}%;width:${(fight.build.sweetMax-fight.build.sweetMin)/fight.build.tensionMax*100}%"></span></div><b id="tension-num"></b></div>
       <span id="sweet-label" class="sweet-label">甜区 ${Math.round(fight.build.sweetMin/fight.build.tensionMax*100)}–${Math.round(fight.build.sweetMax/fight.build.tensionMax*100)}% · 暴击 ×${Number(((fight.rod.id==='rod_26'?FIGHT_RULES.critical+(1.52-FIGHT_RULES.critical)*(fight.rod.mastery??1):FIGHT_RULES.critical)*(1+fight.sweetBonus)*fight.build.sweetDamage).toFixed(2))}${fight.sweetBonus?` · 料理加成 +${fight.sweetBonus*100}%`:''}</span></div>
@@ -9380,7 +9389,8 @@ function renderFishing(announceUnlock=true) {
       <div class="fight-line"><span>${fight.fish.loot?'剩余阻力':'鱼剩余战斗体力'}</span><div class="meter fish-hp"><i id="hp-fill"></i></div><b id="hp-num"></b></div>
       ${fight.fish.loot?'':`<div class="fish-lane"><div class="lane-track" id="lane-track"><i id="fish-position"></i><span>左</span><span>中</span><span>右</span></div><div class="steering-row">
         ${button('steer','向左拉 (A)','-1')}<button type="button" class="pixel-button ice-button" id="ice-button" data-act="break-ice" hidden>破冰</button>${button('steer','向右拉 (D)','1')}</div></div>`}
-      <div class="boss-fight-foot ${fight.boss?'raid-fight-foot':''}">${fight.boss&&state.equippedPet?button('raid-pet','','','id="raid-pet"'):''}<span id="shield-status" class="shield-status" hidden></span>${fight.boss?'':'<span id="combo-status" class="combo-status" hidden></span>'}${fight.boss?'<span id="boss-time"></span>':''}${button('retreat',fight.boss?'剪线撤退':'剪线放弃')}</div>`;
+      ${fight.boss&&state.equippedPet?`<div class="raid-pet-actions">${button('raid-pet','','','id="raid-pet"')}</div>`:''}
+      <div class="boss-fight-foot ${fight.boss?'raid-fight-foot':''}"><span id="shield-status" class="shield-status" hidden></span>${fight.boss?'':'<span id="combo-status" class="combo-status" hidden></span>'}${fight.boss?'<span id="boss-fight-status"></span>':''}${button('retreat',fight.boss?'剪线撤退':'剪线放弃')}</div>`;
     renderFight();
   }
 }
@@ -9449,7 +9459,14 @@ function renderFight() {
     ice.textContent='破冰 '+fight.ice+'/'+fight.build.ice;
     $('cast-hint').textContent=fight.ice?'收线已冻结 · 点击破冰':Math.abs(fight.position)>=.73?'反方向拉回中心，避免张力飙升':'按住收线 · 反方向控制鱼位';
   }
-  if(fight.boss) $('boss-time').textContent=`护线 ×${Number(fight.shield)} · ${Math.max(0,Math.ceil(fight.time))}s · 第 ${state.bossRaid.attempts}/${raidAttemptLimit(state.bossRaid)} 竿`;
+  if(fight.boss){
+    const sec=Math.max(0,Math.ceil(fight.time));
+    const timer=$('boss-timer');
+    const label=`⏱ ${sec}s`;
+    if(timer.textContent!==label) timer.textContent=label;
+    timer.classList.toggle('is-urgent',sec<=10);
+    $('boss-fight-status').textContent=`护线 ×${Number(fight.shield)} · 第 ${state.bossRaid.attempts}/${raidAttemptLimit(state.bossRaid)} 竿`;
+  }
 }
 function fightFeedback(label) {
   const effect=$('fight-feedback');
@@ -11630,7 +11647,7 @@ function renderRaid(){
         <path fill="#c3964f" d="M10 44h2v2h-2z M54 15h2v2h-2z M105 10h2v2h-2z M163 24h3v2h-3z M118 73h2v2h-2z M36 69h2v2h-2z M169 69h2v2h-2z"/>
       </svg>`:`<span class="raid-stars">${star}★ / 5★</span>`}${fishArt(boss,{rarity:'SSR'})}</div>
     <div class="raid-summary"><span class="raid-attempts">剩余 ${remaining} / ${limit} 竿</span>
-    <h3>${boss.name}</h3>${pinTargetButton('raid',boss.id)}<div class="raid-tags"><span>${dragon?'深渊突袭':boss.id===SEASON_BOSSES[seasonIndex(state.day)].id?SEASON_NAMES[seasonIndex(state.day)]+'镇守':'沿用今日挑战'}</span>${dragon?'<span class="dragon-rarity">终极海皇 · 极稀有</span>':''}<span>${raidStarNames[star-1]}</span>${affix?`<span>${affix.name}</span>`:''}</div>
+    <div class="raid-title"><h3>${boss.name}</h3>${pinTargetButton('raid',boss.id,'raid')}</div><div class="raid-tags"><span>${dragon?'深渊突袭':boss.id===SEASON_BOSSES[seasonIndex(state.day)].id?SEASON_NAMES[seasonIndex(state.day)]+'镇守':'沿用今日挑战'}</span>${dragon?'<span class="dragon-rarity">终极海皇 · 极稀有</span>':''}<span>${raidStarNames[star-1]}</span>${affix?`<span>${affix.name}</span>`:''}</div>
     <strong class="raid-hp-count">${Math.ceil(raid.hp)} / ${raid.maxHp} 鱼王体力</strong>
     <div class="raid-hp"><progress value="${raid.hp}" max="${raid.maxHp}" aria-label="鱼王剩余体力"></progress>
       ${twoPhase?'<span title="60% 二阶段阈值" aria-hidden="true"></span>':''}</div></div></header>
@@ -11644,8 +11661,8 @@ function renderRaid(){
     </section><section class="raid-prizes"><h3>本星奖励</h3>
       <div class="raid-tags">${prizes.length?prizes.map(prize=>`<span>${prize}</span>`).join(''):'<small>该鱼王的首次通关奖励已领取</small>'}</div>
       ${renderBossHonor(boss.id)}<p class="raid-legend-note">${legend&&state.dex[legend.id]?'已持有唯一传说卡 · 重复讨伐仅得资源奖励':dragon?'首次击败 5★ 才解锁传说鱼卡与「屠龙渔圣」':'首次击败 5★ 解锁专属传说鱼卡'}</p></section></div>
-    <section class="raid-presets"><small>当前鱼竿 · ${rodById(state.equippedRod).name}。${raidSkills(raid).map(skill=>({shell:'缩壳：完美刺鱼、打断宠物或重钩破盾',shock:'感电：稳线竿或防咬线，65–85% 张力可反击',freeze:'冻结：快速破冰竿或热食',ambush:'潜行：松手等待现身'})[skill]??SKILLS[skill].name).join(' · ')}</small><div class="button-row">${raidPresetRods().map((id,i)=>button('raid-preset','方案 '+(i+1)+(id?' · '+rodById(id).name:' · 未拥有'),String(i),!id?'disabled':'')).join('')}</div></section><footer class="raid-actions"><p>断线、超时或撤退会回滚开局削血与宠物突袭，保留正常战斗伤害。</p>
-    ${preparation}${raid.won&&star<5?button('raid-next','解锁 '+(star+1)+'★ 挑战'):button('start-raid',blocked||'开始讨伐 · 消耗 '+BOSS_RULES.cost+' 点抛竿体力','',blocked?'disabled':'')}</footer></div>`;
+    <section class="raid-presets"><small>当前鱼竿 · ${rodById(state.equippedRod).name}。${raidSkills(raid).map(skill=>({shell:'缩壳：完美刺鱼、打断宠物或重钩破盾',shock:'感电：稳线竿或防咬线，65–85% 张力可反击',freeze:'冻结：快速破冰竿或热食',ambush:'潜行：松手等待现身'})[skill]??SKILLS[skill].name).join(' · ')}</small><div class="button-row">${raidPresetRods().map((id,i)=>button('raid-preset','方案 '+(i+1)+(id?' · '+rodById(id).name:' · 未拥有'),String(i),!id?'disabled':'')).join('')}</div></section><footer class="raid-footer"><div class="raid-footer-status">${preparation}<p>断线、超时或撤退会回滚开局削血与宠物突袭，保留正常战斗伤害。</p></div>
+    ${raid.won&&star<5?button('raid-next','解锁 '+(star+1)+'★ 挑战'):button('start-raid',blocked||'开始讨伐 · 消耗 '+BOSS_RULES.cost+' 点抛竿体力','',blocked?'disabled':'')}</footer></div>`;
 }
 function beginRaid(){
   if(phase!=='idle'&&phase!=='result') return;
