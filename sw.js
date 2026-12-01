@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = 'pixel-angler:' + scope + ':';
-const cacheName = cachePrefix + '76a4e8427739abed';
+const cacheName = cachePrefix + 'c56503e3b916ccf7';
 const url = path => new URL(path, scope).href;
 const game = url('index.html');
 const assets = [game, url('manifest.json'), url('icon-192.png'), url('icon-512.png')];
