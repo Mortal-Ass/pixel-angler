@@ -2463,6 +2463,7 @@ canvas,.fish-card img,.rod-badge img,.pet-art,.fishing-hud svg{
 }
 
 </style>
+<meta name="ga4-measurement-id" content="G-GZXPZXZ913">
 </head>
 <body>
 <main class="game">
@@ -2490,6 +2491,32 @@ canvas,.fish-card img,.rod-badge img,.pet-art,.fishing-hud svg{
 <dialog id="detail" class="fish-detail" aria-labelledby="detail-title"><header class="panel-top"><h2 id="detail-title"></h2><form method="dialog"><button aria-label="关闭鱼卡详情">×</button></form></header><div class="panel-body" id="detail-body"></div></dialog>
 <div id="toast" role="status"></div>
 <script>
+(() => {
+  const id = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (!/^G-[A-Z0-9]+$/.test(id) || location.protocol !== 'https:' ||
+      location.hostname !== 'mortal-ass.github.io' || !location.pathname.startsWith('/pixel-angler/')) return;
+
+  const queue = window.dataLayer = window.dataLayer || [];
+  function gtag() { queue.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.append(tag);
+
+  const key = 'pixel-angler:game-start:v1';
+  window.addEventListener('pixel-angler:manual-cast', () => {
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch {
+      // The one-time listener also deduplicates the current page without storage.
+    }
+    gtag('event', 'game_start', { send_to: id });
+  }, { once: true });
+})();
+
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   const manifest = document.createElement('link');
   manifest.rel = 'manifest';
@@ -11119,6 +11146,7 @@ function cast(now,automatic=false){
   splashAt=now+CAST_FLIGHT_MS;
   deadline=now+(frenzyCast?.65:1)*biteWait(bait,fightBuild(state).wait,Math.random,blessedCast)*mealWaitFactor(state)*(1-petEffects(state).wait)*(castShoreEvent?SHORE_EVENTS[castShoreEvent].wait:1)*1000;
   deadline=Math.max(deadline,splashAt+50);
+  if(!automatic) window.dispatchEvent(new Event('pixel-angler:manual-cast'));
   persist();
   renderStats();
   renderFishing();
